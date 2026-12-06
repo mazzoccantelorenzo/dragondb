@@ -1,3 +1,7 @@
+<p align="start">
+  <img src="./assets/dragondb-logo.png" alt="DragonDB logo" width="80" />
+</p>
+
 # DragonDB Go database
 ## A DB is more than just a data format
 
