@@ -58,6 +58,9 @@ func SaveData(data []byte) error {
 	// old file is not needed (and not correct).
 	// Rename is NOT atomic with respect to power loss; it’s not even durable. You
 	// need an extra fsync on the parent directory,
+	// NOTE: If fsync fails, the DB update fails, but what if you read the file afterwards?
+	// You may get the new data even if fsync failed (because of the OS page cache)!
+	// This behavior is filesystem dependent.
 	return os.Rename(tmp, DEFAULT_DB_PATH)
 	//TODO: handle concurrent write
 }
